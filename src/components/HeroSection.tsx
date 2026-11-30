@@ -1,15 +1,19 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { motion } from "framer-motion";
-import { ArrowDownRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { designerProfile } from "@/data/designer";
-import FashionIllustration from "./FashionIllustration";
+import { portfolioProjects } from "@/data/portfolio";
+import { useProjectOverlay } from "./ProjectOverlayContext";
 
 export default function HeroSection() {
+  const { openProject } = useProjectOverlay();
   const heroRef = useRef<HTMLElement | null>(null);
+  const thread1Ref = useRef<SVGPathElement | null>(null);
+  const thread2Ref = useRef<SVGPathElement | null>(null);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -22,162 +26,248 @@ export default function HeroSection() {
 
     const ctx = gsap.context(() => {
       gsap.from(".hero-stagger", {
-        y: 26,
         opacity: 0,
-        duration: 0.9,
-        stagger: 0.12,
-        ease: "power3.out",
-        delay: 0.15,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: "power2.out",
+        delay: 0.1,
       });
-
       gsap.to(".floating-swatch", {
         y: -10,
-        duration: 3.2,
+        duration: 3.4,
         repeat: -1,
         yoyo: true,
         ease: "sine.inOut",
-        stagger: 0.4,
+        stagger: 0.45,
       });
     }, hero);
 
-    return () => ctx.revert();
+    // Left-to-right yarn thread entry animation (slow, graceful pace)
+    const animateThreads = () => {
+      [
+        { el: thread1Ref.current, duration: 4.5, delay: 0.1 },
+        { el: thread2Ref.current, duration: 5.0, delay: 0.5 },
+      ].forEach(({ el, duration, delay }) => {
+        if (!el) return;
+        const len = el.getTotalLength();
+        gsap.set(el, {
+          strokeDasharray: len,
+          strokeDashoffset: len,
+          opacity: 0.8,
+        });
+        gsap.to(el, {
+          strokeDashoffset: 0,
+          duration,
+          delay,
+          ease: "sine.inOut",
+        });
+      });
+    };
+
+    // Hide threads until intro finishes on load/reload, then animate left-to-right
+    [thread1Ref.current, thread2Ref.current].forEach((el) => {
+      if (!el) return;
+      const len = el.getTotalLength();
+      gsap.set(el, { strokeDasharray: len, strokeDashoffset: len, opacity: 0 });
+    });
+
+    const onIntroDone = () => {
+      animateThreads();
+    };
+    window.addEventListener("shresth_intro_done", onIntroDone, { once: true });
+    const fallbackTimer = setTimeout(animateThreads, 3000);
+
+    return () => {
+      ctx.revert();
+      window.removeEventListener("shresth_intro_done", onIntroDone);
+      clearTimeout(fallbackTimer);
+    };
   }, []);
 
   return (
-    <section ref={heroRef} className="relative overflow-hidden bg-cream">
-      {/* Subtle knitted rib background texture */}
-      <div className="absolute inset-0 knit-rib-bg opacity-70 pointer-events-none" />
+    <section id="home" ref={heroRef} className="relative overflow-hidden bg-cream">
+      {/* Subtle knitted rib texture */}
+      <div className="absolute inset-0 knit-rib-bg opacity-65 pointer-events-none" />
 
-      {/* Delicate animated yarn strand crossing the composition */}
+      {/* Animated sinusoidal yarn threads weaving gracefully behind the texts */}
       <svg
         aria-hidden="true"
-        viewBox="0 0 1440 700"
-        className="pointer-events-none absolute inset-0 w-full h-full opacity-55"
+        viewBox="0 0 1440 720"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 w-full h-full z-0"
         fill="none"
       >
-        <motion.path
-          d="M -40 160 C 240 110, 420 260, 680 180 C 920 105, 1140 280, 1480 150"
-          stroke="#A45D43"
-          strokeWidth="1.4"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: 0.7 }}
-          transition={{ duration: 2.2, ease: "easeOut" }}
+        <path
+          ref={thread1Ref}
+          d="M -40 655 C 220 530, 380 680, 620 500 C 860 320, 1060 440, 1480 120"
+          stroke="#cd907dff"
+          strokeWidth="1.25"
+          strokeLinecap="round"
         />
-        <motion.path
-          d="M -20 560 C 260 480, 520 620, 820 510 C 1080 415, 1260 540, 1470 460"
-          stroke="#74785C"
-          strokeWidth="1"
-          strokeDasharray="5 6"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: 0.55 }}
-          transition={{ duration: 2.4, delay: 0.3, ease: "easeOut" }}
+        <path
+          ref={thread2Ref}
+          d="M -40 190 C 140 310, 300 70, 500 200 C 700 330, 860 90, 1060 220 C 1240 340, 1360 120, 1480 195"
+          stroke="#7f846bff"
+          strokeWidth="1.15"
+          strokeLinecap="round"
         />
       </svg>
 
-      {/* Main Full-Screen Hero Grid */}
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-10 pt-10 pb-16 lg:pt-14 lg:pb-24 min-h-[calc(100vh-80px)] flex flex-col justify-center">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 pt-10 pb-16 lg:pt-14 lg:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Editorial Typography Column */}
-          <div className="lg:col-span-6 z-10">
+          {/* Left: Editorial Typography */}
+          <div className="lg:col-span-5 z-10">
             <div className="hero-stagger inline-flex items-center gap-3 mb-6">
               <span className="h-[1px] w-8 bg-rust" />
               <span className="font-mono text-[11px] tracking-[0.26em] uppercase text-chocolate/80">
-                {designerProfile.tagline}
+                NIFT, New Delhi — Knitwear Design · 2026
               </span>
             </div>
 
-            <h1 className="hero-stagger font-serif text-5xl sm:text-7xl xl:text-[88px] leading-[0.95] tracking-[0.04em] text-chocolate font-normal">
+            <h1 className="hero-stagger font-serif text-5xl sm:text-7xl xl:text-[82px] leading-[0.94] tracking-[0.04em] text-chocolate font-normal">
               THE ART
               <br />
               <span className="italic text-rust font-light">OF</span> KNIT.
             </h1>
 
-            <p className="hero-stagger mt-6 max-w-lg text-base sm:text-lg leading-relaxed text-chocolate/85">
+            <p className="hero-stagger mt-6 max-w-lg text-sm sm:text-base tracking-[0.12em] uppercase text-chocolate/80 font-mono">
               {designerProfile.heroSubheading}
             </p>
 
-            <p className="hero-stagger font-hand text-2xl text-rust mt-3">
-              — Where yarn meets imagination.
+            <p className="hero-stagger font-hand text-2xl sm:text-3xl text-rust mt-3">
+              Knitwear · Sportswear · Print · Illustration
             </p>
 
-            <div className="hero-stagger mt-10 flex flex-wrap items-center gap-5">
-              <Link
-                href="/portfolio"
-                className="group relative inline-flex items-center gap-3 bg-chocolate text-cream px-7 py-4 text-xs tracking-[0.24em] uppercase transition-all duration-300 hover:bg-rust"
+            <div className="hero-stagger mt-10 flex flex-wrap items-center gap-4">
+              <a
+                href="#portfolio"
+                className="group inline-flex items-center gap-3 bg-charcoal text-cream px-7 py-4 text-xs tracking-[0.24em] uppercase transition-all duration-300 hover:bg-rust"
               >
-                <span>EXPLORE MY WORLD</span>
+                <span>EXPLORE PORTFOLIO</span>
                 <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-              </Link>
-
-              <Link
-                href="/process"
-                className="inline-flex items-center gap-2 border border-chocolate/30 px-6 py-4 text-xs tracking-[0.22em] uppercase text-chocolate hover:border-rust hover:text-rust transition-colors"
+              </a>
+              <a
+                href="#lookbook"
+                className="inline-flex items-center gap-2 border border-chocolate/30 bg-ivory/60 px-6 py-4 text-xs tracking-[0.22em] uppercase text-chocolate hover:border-rust hover:text-rust transition-colors"
               >
-                VIEW PROCESS
-              </Link>
+                FULL LOOKBOOK
+              </a>
             </div>
           </div>
 
-          {/* Right Sketchbook Visual Composition */}
-          <div className="lg:col-span-6 relative">
-            {/* Layered Pencil Sketch Behind Main Illustration */}
-            <div
-              aria-hidden="true"
-              className="hidden sm:block absolute -top-6 -left-6 w-4/5 h-[92%] border border-oatmeal bg-ivory/60 -rotate-3 pointer-events-none"
+          {/* Right: Fitted Portfolio Plate + Floating Swatches */}
+          <div className="lg:col-span-7 relative">
+            {/* Main hero plate — fitted to A4 landscape aspect-[7/5] */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.85, delay: 0.15, ease: "easeOut" }}
+              whileHover={{ y: -4 }}
+              className="relative z-10 border border-oatmeal bg-cream p-3 sm:p-4 shadow-[0_24px_60px_-24px_rgba(44,32,26,0.28)] transition-shadow"
             >
-              <div className="p-4 font-mono text-[9px] tracking-[0.2em] text-chocolate/40 uppercase">
-                Study 00 — Pencil Underdrawing
-              </div>
-            </div>
+              <button
+                type="button"
+                onClick={() => openProject("neural-reflex-table-tennis-sportswear")}
+                className="block w-full text-left group"
+              >
+                <div className="relative aspect-[7/5] w-full overflow-hidden bg-ivory">
+                  <Image
+                    src="/portfolio/page-03.jpg"
+                    alt="SHRESTH Portfolio — Neural Reflex Table Tennis Sportswear"
+                    fill
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                    priority
+                    sizes="(max-width:768px) 100vw, 55vw"
+                  />
+                  <div className="absolute bottom-3 left-3 font-hand text-lg text-cream bg-charcoal/80 backdrop-blur-xs px-3.5 py-1 flex items-center gap-2">
+                    <span>Neural Reflex — Table Tennis</span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-oatmeal" />
+                  </div>
+                </div>
+              </button>
+            </motion.div>
 
-            {/* Main Hand-Drawn Fashion Illustration Card */}
-            <div className="relative z-10 border border-oatmeal bg-cream p-3 sm:p-4 shadow-[0_24px_60px_-24px_rgba(73,54,44,0.22)]">
-              <FashionIllustration
-                variant="oversized-coat"
-                placeholderLabel="HERO: Replace with Shresth's Main Illustration"
-                annotation="Fig. 01 — Oversized knitted silhouette"
-                className="aspect-[3/4] w-full"
-              />
-            </div>
-
-            {/* Floating Fabric Swatch 1 */}
-            <div className="floating-swatch hidden sm:flex flex-col absolute -bottom-6 -left-8 z-20 w-36 bg-cream border border-oatmeal p-2 shadow-lg rotate-2">
-              <div className="h-20 w-full bg-wool knit-rib-bg border border-oatmeal/70 flex items-center justify-center">
-                <span className="font-mono text-[9px] tracking-[0.16em] text-chocolate/60 uppercase text-center px-2">
-                  Cable Swatch
-                </span>
+            {/* Floating swatch — Sutra Hand Flat Knitting (no number prefix) */}
+            <button
+              type="button"
+              onClick={() => openProject("sutra-hand-flat-knitting")}
+              className="floating-swatch hidden sm:flex flex-col text-left absolute -bottom-8 -left-6 z-20 w-44 bg-cream border border-oatmeal p-2 shadow-xl rotate-2 hover:border-rust transition-colors"
+            >
+              <div className="relative aspect-[7/5] w-full overflow-hidden border border-oatmeal/70 bg-ivory">
+                <Image
+                  src="/portfolio/page-31.jpg"
+                  alt="SUTRA — Hand Flat Knitting"
+                  fill
+                  className="object-cover"
+                  sizes="180px"
+                />
               </div>
-              <span className="font-hand text-sm text-rust mt-1 px-1">
-                Natural wool study
+              <span className="font-hand text-sm text-rust mt-1.5 px-1">
+                Sutra — Hand Flat Knit
               </span>
-            </div>
+            </button>
 
-            {/* Floating Fabric Swatch 2 */}
-            <div className="floating-swatch hidden sm:flex flex-col absolute top-8 -right-5 z-20 w-32 bg-ivory border border-oatmeal p-2 shadow-md -rotate-3">
-              <div className="flex gap-1.5 h-8">
-                <span className="flex-1 bg-ivory border border-oatmeal" />
-                <span className="flex-1 bg-rust" />
-                <span className="flex-1 bg-olive" />
-                <span className="flex-1 bg-chocolate" />
+            {/* Floating swatch — Warangal Illustration (no number prefix) */}
+            <button
+              type="button"
+              onClick={() => openProject("warangal-illustration-series")}
+              className="floating-swatch hidden sm:flex flex-col text-left absolute -top-6 -right-4 z-20 w-40 bg-ivory border border-oatmeal p-2 shadow-lg -rotate-3 hover:border-rust transition-colors"
+            >
+              <div className="relative aspect-[7/5] w-full overflow-hidden border border-oatmeal/70 bg-cream">
+                <Image
+                  src="/portfolio/page-53.jpg"
+                  alt="Warangal Craft Cluster Illustration"
+                  fill
+                  className="object-cover"
+                  sizes="160px"
+                />
               </div>
-              <span className="font-mono text-[8px] tracking-[0.18em] text-chocolate/70 uppercase mt-1.5">
-                Palette Study 01
+              <span className="font-mono text-[8px] tracking-[0.18em] text-chocolate/75 uppercase mt-1.5">
+                Illustration Series
               </span>
-            </div>
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Editable Short Introduction Strip */}
-      <div className="relative border-t border-b border-oatmeal/70 bg-ivory/75 py-12 px-6 lg:px-10">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-rust mb-4">
-            Atelier Note
-          </p>
-          <p className="font-serif text-2xl sm:text-3xl leading-relaxed text-chocolate font-light">
-            “{designerProfile.heroIntroStatement}”
-          </p>
+      {/* Continuous Editorial Project Ticker */}
+      <div className="border-t border-oatmeal/70 bg-charcoal text-cream py-3.5 overflow-hidden">
+        <div className="animate-marquee items-center gap-10">
+          {[...portfolioProjects, ...portfolioProjects].map((p, idx) => (
+            <button
+              key={`${p.slug}-${idx}`}
+              type="button"
+              onClick={() => openProject(p.slug)}
+              className="inline-flex items-center gap-4 px-4 font-mono text-[11px] tracking-[0.24em] uppercase text-oatmeal hover:text-cream transition-colors whitespace-nowrap"
+            >
+              <span className="text-rust font-semibold">{p.number}</span>
+              <span>{p.title}</span>
+              <span className="text-oatmeal/40">—</span>
+              <span className="font-serif italic normal-case text-sm tracking-normal text-cream/85">
+                {p.subtitle}
+              </span>
+              <span className="ml-4 text-rust/70">✦</span>
+            </button>
+          ))}
         </div>
+      </div>
+
+      {/* Intro statement strip (Verbatim About Me) */}
+      <div className="relative border-b border-oatmeal/70 bg-ivory/80 py-14 px-6 lg:px-10">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="mx-auto max-w-4xl text-center"
+        >
+          <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-rust mb-4">
+            About Me — NIFT, New Delhi
+          </p>
+          <p className="font-serif text-xl sm:text-3xl leading-relaxed text-chocolate font-light">
+            &ldquo;{designerProfile.heroIntroStatement}&rdquo;
+          </p>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,68 +1,150 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import MobileMenu from "./MobileMenu";
+import { useProjectOverlay } from "./ProjectOverlayContext";
 
 const portfolioDropdown = [
+  { label: "All Projects (01–05)", href: "#portfolio", slug: null as string | null },
   {
-    label: "Knitwear Collections",
-    href: "/portfolio?category=Knitwear%20Collections",
+    label: "01 · Neural Reflex (Table Tennis)",
+    href: "#portfolio",
+    slug: "neural-reflex-table-tennis-sportswear",
   },
   {
-    label: "Fashion Illustrations",
-    href: "/portfolio?category=Fashion%20Illustrations",
+    label: "02 · Prahar (Boxing Costume)",
+    href: "#portfolio",
+    slug: "prahar-boxing-costume",
   },
   {
-    label: "Textile Experiments",
-    href: "/portfolio?category=Textile%20Experiments",
+    label: "03 · Sutra (Hand Flat Knitting)",
+    href: "#portfolio",
+    slug: "sutra-hand-flat-knitting",
   },
   {
-    label: "Technical Development",
-    href: "/portfolio?category=Technical%20Development",
+    label: "04 · Jhalak (Print Design)",
+    href: "#portfolio",
+    slug: "jhalak-print-design",
+  },
+  {
+    label: "05 · Warangal Illustrations",
+    href: "#portfolio",
+    slug: "warangal-illustration-series",
   },
 ];
 
 const processDropdown = [
-  { label: "Inspiration & Research", href: "/process#inspiration" },
-  { label: "Moodboards", href: "/process#concept-development" },
-  { label: "Yarn & Material Exploration", href: "/process#yarn-exploration" },
-  { label: "Design Development", href: "/process#technical-development" },
+  { label: "Inspiration & Trend Study", href: "#inspiration" },
+  { label: "Concept & Moodboards", href: "#concept-development" },
+  { label: "Colour & Yarn Studies", href: "#yarn-exploration" },
+  { label: "Stitch Experimentation", href: "#stitch-experimentation" },
+  { label: "Range Plan & Flats", href: "#technical-development" },
+];
+
+type NavSection = "home" | "about" | "portfolio" | "process" | "lookbook" | "contact";
+
+const sectionIds: NavSection[] = [
+  "home",
+  "about",
+  "portfolio",
+  "process",
+  "lookbook",
+  "contact",
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
+  const { openProject, closeProject } = useProjectOverlay();
   const [scrolled, setScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<NavSection>("home");
+
+  const updateScrollState = useCallback(() => {
+    setScrolled(window.scrollY > 24);
+
+    if (pathname !== "/") return;
+
+    const nearBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 120;
+    if (nearBottom) {
+      setActiveSection("contact");
+      return;
+    }
+
+    const triggerY = window.scrollY + 180;
+    let current: NavSection = "home";
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (top <= triggerY) {
+          current = id;
+        }
+      }
+    }
+    setActiveSection(current);
+  }, [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    updateScrollState();
+    const raf = requestAnimationFrame(updateScrollState);
+    const settleTimer = setTimeout(updateScrollState, 150);
+
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    window.addEventListener("resize", updateScrollState, { passive: true });
+    window.addEventListener("hashchange", updateScrollState);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(settleTimer);
+      window.removeEventListener("scroll", updateScrollState);
+      window.removeEventListener("resize", updateScrollState);
+      window.removeEventListener("hashchange", updateScrollState);
+    };
+  }, [pathname, updateScrollState]);
 
   useEffect(() => {
     setMobileOpen(false);
     setOpenDropdown(null);
   }, [pathname]);
 
+  const isNavActive = (key: NavSection) => {
+    if (pathname === "/") {
+      return activeSection === key;
+    }
+    if (key === "home") return pathname === "/";
+    if (key === "about") return pathname === "/about";
+    if (key === "portfolio") return pathname.startsWith("/portfolio");
+    if (key === "process") return pathname.startsWith("/process");
+    if (key === "lookbook") return pathname === "/lookbook";
+    if (key === "contact") return pathname === "/contact";
+    return false;
+  };
+
   const navLinkClass = (active: boolean) =>
-    `relative py-1 text-xs tracking-[0.2em] uppercase transition-colors duration-300 ${
-      active ? "text-rust font-medium" : "text-chocolate hover:text-rust"
+    `relative py-1 text-xs tracking-[0.2em] uppercase transition-colors duration-300 ${active ? "text-rust font-medium" : "text-chocolate hover:text-rust"
     }`;
+
+  const renderUnderline = (active: boolean) => (
+    <span
+      className={`absolute left-0 -bottom-1 h-[1.5px] bg-rust transition-all duration-300 ${active ? "w-full" : "w-0 group-hover:w-full"
+        }`}
+    />
+  );
 
   return (
     <>
       <header
-        className={`sticky top-0 z-40 w-full transition-all duration-500 ${
-          scrolled
-            ? "bg-cream/92 backdrop-blur-md border-b border-oatmeal/70 py-3.5 shadow-[0_4px_24px_-12px_rgba(73,54,44,0.12)]"
-            : "bg-cream/80 backdrop-blur-sm border-b border-oatmeal/40 py-5"
-        }`}
+        className={`sticky top-0 z-40 w-full transition-all duration-500 ${scrolled
+            ? "bg-cream/92 backdrop-blur-md border-b border-oatmeal/70 py-3.5 shadow-[0_4px_24px_-12px_rgba(44,32,26,0.12)]"
+            : "bg-cream/85 backdrop-blur-sm border-b border-oatmeal/40 py-5"
+          }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 lg:px-10">
           {/* Logo */}
@@ -74,7 +156,7 @@ export default function Navbar() {
               SHRESTH
             </span>
             <span className="font-mono text-[9px] tracking-[0.28em] text-chocolate/60 uppercase mt-0.5">
-              The Art of Knit
+              The Art of Knit · Knitwear Design
             </span>
           </Link>
 
@@ -83,25 +165,25 @@ export default function Navbar() {
             aria-label="Primary Navigation"
             className="hidden lg:flex items-center gap-8"
           >
-            <Link href="/" className={navLinkClass(pathname === "/")}>
+            <Link
+              href={pathname === "/" ? "#home" : "/#home"}
+              onClick={closeProject}
+              className={navLinkClass(isNavActive("home"))}
+            >
               <span className="relative group">
                 HOME
-                <span
-                  className={`absolute left-0 -bottom-1 h-[1.5px] bg-rust transition-all duration-300 ${
-                    pathname === "/" ? "w-full" : "w-0 group-hover:w-full"
-                  }`}
-                />
+                {renderUnderline(isNavActive("home"))}
               </span>
             </Link>
 
-            <Link href="/about" className={navLinkClass(pathname === "/about")}>
+            <Link
+              href={pathname === "/" ? "#about" : "/#about"}
+              onClick={closeProject}
+              className={navLinkClass(isNavActive("about"))}
+            >
               <span className="relative group">
                 ABOUT
-                <span
-                  className={`absolute left-0 -bottom-1 h-[1.5px] bg-rust transition-all duration-300 ${
-                    pathname === "/about" ? "w-full" : "w-0 group-hover:w-full"
-                  }`}
-                />
+                {renderUnderline(isNavActive("about"))}
               </span>
             </Link>
 
@@ -112,25 +194,19 @@ export default function Navbar() {
               onMouseLeave={() => setOpenDropdown(null)}
             >
               <Link
-                href="/portfolio"
+                href={pathname === "/" ? "#portfolio" : "/#portfolio"}
+                onClick={closeProject}
                 className={`${navLinkClass(
-                  pathname.startsWith("/portfolio")
+                  isNavActive("portfolio")
                 )} inline-flex items-center gap-1`}
               >
                 <span className="relative group">
                   PORTFOLIO
-                  <span
-                    className={`absolute left-0 -bottom-1 h-[1.5px] bg-rust transition-all duration-300 ${
-                      pathname.startsWith("/portfolio")
-                        ? "w-full"
-                        : "w-0 group-hover:w-full"
-                    }`}
-                  />
+                  {renderUnderline(isNavActive("portfolio"))}
                 </span>
                 <ChevronDown
-                  className={`h-3 w-3 transition-transform duration-300 ${
-                    openDropdown === "portfolio" ? "rotate-180 text-rust" : ""
-                  }`}
+                  className={`h-3 w-3 transition-transform duration-300 ${openDropdown === "portfolio" ? "rotate-180 text-rust" : ""
+                    }`}
                 />
               </Link>
 
@@ -141,22 +217,39 @@ export default function Navbar() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 6 }}
                     transition={{ duration: 0.22, ease: "easeOut" }}
-                    className="absolute left-0 top-full pt-3 w-64"
+                    className="absolute left-0 top-full pt-3 w-72"
                   >
                     <div className="bg-cream border border-oatmeal/80 shadow-xl p-3 rounded-sm">
                       <div className="font-hand text-sm text-rust px-3 pb-1.5 border-b border-oatmeal/50 mb-1.5">
-                        Selected Works
+                        Contents — 5 Projects
                       </div>
-                      {portfolioDropdown.map((item) => (
-                        <Link
-                          key={item.label}
-                          href={item.href}
-                          onClick={() => setOpenDropdown(null)}
-                          className="block px-3 py-2 text-xs tracking-[0.12em] uppercase text-chocolate hover:text-rust hover:bg-ivory/70 transition-colors rounded-sm"
-                        >
-                          {item.label}
-                        </Link>
-                      ))}
+                      {portfolioDropdown.map((item) =>
+                        item.slug ? (
+                          <button
+                            key={item.label}
+                            type="button"
+                            onClick={() => {
+                              openProject(item.slug!);
+                              setOpenDropdown(null);
+                            }}
+                            className="block w-full text-left px-3 py-2 text-[11px] tracking-[0.12em] uppercase text-chocolate hover:text-rust hover:bg-ivory/70 transition-colors rounded-sm"
+                          >
+                            {item.label}
+                          </button>
+                        ) : (
+                          <Link
+                            key={item.label}
+                            href={pathname === "/" ? item.href : `/${item.href}`}
+                            onClick={() => {
+                              closeProject();
+                              setOpenDropdown(null);
+                            }}
+                            className="block px-3 py-2 text-[11px] tracking-[0.12em] uppercase text-chocolate hover:text-rust hover:bg-ivory/70 transition-colors rounded-sm"
+                          >
+                            {item.label}
+                          </Link>
+                        )
+                      )}
                     </div>
                   </motion.div>
                 )}
@@ -170,25 +263,19 @@ export default function Navbar() {
               onMouseLeave={() => setOpenDropdown(null)}
             >
               <Link
-                href="/process"
+                href={pathname === "/" ? "#process" : "/#process"}
+                onClick={closeProject}
                 className={`${navLinkClass(
-                  pathname.startsWith("/process")
+                  isNavActive("process")
                 )} inline-flex items-center gap-1`}
               >
                 <span className="relative group">
                   PROCESS
-                  <span
-                    className={`absolute left-0 -bottom-1 h-[1.5px] bg-rust transition-all duration-300 ${
-                      pathname.startsWith("/process")
-                        ? "w-full"
-                        : "w-0 group-hover:w-full"
-                    }`}
-                  />
+                  {renderUnderline(isNavActive("process"))}
                 </span>
                 <ChevronDown
-                  className={`h-3 w-3 transition-transform duration-300 ${
-                    openDropdown === "process" ? "rotate-180 text-rust" : ""
-                  }`}
+                  className={`h-3 w-3 transition-transform duration-300 ${openDropdown === "process" ? "rotate-180 text-rust" : ""
+                    }`}
                 />
               </Link>
 
@@ -203,14 +290,17 @@ export default function Navbar() {
                   >
                     <div className="bg-cream border border-oatmeal/80 shadow-xl p-3 rounded-sm">
                       <div className="font-hand text-sm text-rust px-3 pb-1.5 border-b border-oatmeal/50 mb-1.5">
-                        From Idea to Knit
+                        From Idea to Garment
                       </div>
                       {processDropdown.map((item) => (
                         <Link
                           key={item.label}
-                          href={item.href}
-                          onClick={() => setOpenDropdown(null)}
-                          className="block px-3 py-2 text-xs tracking-[0.12em] uppercase text-chocolate hover:text-rust hover:bg-ivory/70 transition-colors rounded-sm"
+                          href={pathname === "/" ? item.href : `/${item.href}`}
+                          onClick={() => {
+                            closeProject();
+                            setOpenDropdown(null);
+                          }}
+                          className="block px-3 py-2 text-[11px] tracking-[0.12em] uppercase text-chocolate hover:text-rust hover:bg-ivory/70 transition-colors rounded-sm"
                         >
                           {item.label}
                         </Link>
@@ -222,34 +312,24 @@ export default function Navbar() {
             </div>
 
             <Link
-              href="/stitch-library"
-              className={navLinkClass(pathname === "/stitch-library")}
+              href={pathname === "/" ? "#lookbook" : "/#lookbook"}
+              onClick={closeProject}
+              className={navLinkClass(isNavActive("lookbook"))}
             >
               <span className="relative group">
-                STITCH LIBRARY
-                <span
-                  className={`absolute left-0 -bottom-1 h-[1.5px] bg-rust transition-all duration-300 ${
-                    pathname === "/stitch-library"
-                      ? "w-full"
-                      : "w-0 group-hover:w-full"
-                  }`}
-                />
+                LOOKBOOK
+                {renderUnderline(isNavActive("lookbook"))}
               </span>
             </Link>
 
             <Link
-              href="/contact"
-              className={navLinkClass(pathname === "/contact")}
+              href={pathname === "/" ? "#contact" : "/#contact"}
+              onClick={closeProject}
+              className={navLinkClass(isNavActive("contact"))}
             >
               <span className="relative group">
                 CONTACT
-                <span
-                  className={`absolute left-0 -bottom-1 h-[1.5px] bg-rust transition-all duration-300 ${
-                    pathname === "/contact"
-                      ? "w-full"
-                      : "w-0 group-hover:w-full"
-                  }`}
-                />
+                {renderUnderline(isNavActive("contact"))}
               </span>
             </Link>
           </nav>
@@ -263,19 +343,16 @@ export default function Navbar() {
             className="lg:hidden relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 focus:outline-none"
           >
             <span
-              className={`h-[1.5px] w-6 bg-chocolate transition-all duration-300 ${
-                mobileOpen ? "translate-y-[4.5px] rotate-45 bg-cream" : ""
-              }`}
+              className={`h-[1.5px] w-6 bg-chocolate transition-all duration-300 ${mobileOpen ? "translate-y-[4.5px] rotate-45 bg-cream" : ""
+                }`}
             />
             <span
-              className={`h-[1.5px] w-4 bg-rust transition-all duration-300 ${
-                mobileOpen ? "opacity-0" : ""
-              }`}
+              className={`h-[1.5px] w-4 bg-rust transition-all duration-300 ${mobileOpen ? "opacity-0" : ""
+                }`}
             />
             <span
-              className={`h-[1.5px] w-6 bg-chocolate transition-all duration-300 ${
-                mobileOpen ? "-translate-y-[7.5px] -rotate-45 bg-cream" : ""
-              }`}
+              className={`h-[1.5px] w-6 bg-chocolate transition-all duration-300 ${mobileOpen ? "-translate-y-[7.5px] -rotate-45 bg-cream" : ""
+                }`}
             />
           </button>
         </div>

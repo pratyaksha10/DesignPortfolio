@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Cormorant_Garamond,
   Playfair_Display,
@@ -11,6 +11,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import IntroSequence from "@/components/IntroSequence";
 import PageTransition from "@/components/PageTransition";
+import { ProjectOverlayProvider } from "@/components/ProjectOverlayContext";
+import ScrollToTopOnLoad from "@/components/ScrollToTopOnLoad";
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
@@ -44,6 +46,12 @@ const ibmMono = IBM_Plex_Mono({
   weight: ["300", "400", "500"],
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export const metadata: Metadata = {
   title: "SHRESTH — THE ART OF KNIT | Knitwear Design Portfolio",
   description:
@@ -54,15 +62,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${cormorant.variable} ${playfair.variable} ${dmSans.variable} ${caveat.variable} ${ibmMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-cream text-chocolate paper-grain">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col bg-cream text-chocolate paper-grain"
+      >
+        <ScrollToTopOnLoad />
         <IntroSequence />
-        <Navbar />
-        <PageTransition>
-          <main className="flex-1">{children}</main>
-        </PageTransition>
-        <Footer />
+        <ProjectOverlayProvider>
+          <Navbar />
+          <PageTransition>
+            <main className="flex-1">{children}</main>
+          </PageTransition>
+          <Footer />
+        </ProjectOverlayProvider>
       </body>
     </html>
   );

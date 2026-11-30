@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  /* Primary Natural Textile Palette */
-  --ivory: #F3EBDD;
-  --oatmeal: #DCCDB8;
-  --cream: #FAF7F0;
-  --chocolate: #49362C;
-  --rust: #A45D43;
+  /* Luxury Fashion Editorial & Natural Textile Palette */
+  --ivory: #F4EDE2;
+  --oatmeal: #DDD0BE;
+  --cream: #FBF8F3;
+  --chocolate: #2C201A;
+  --rust: #9E4F37;
 
-  /* Secondary Textile Palette */
-  --lavender: #B8A7C9;
-  --olive: #74785C;
-  --burgundy: #713B43;
-  --charcoal: #282725;
-  --wool: #E4D8C8;
+  /* Secondary Atelier Accents */
+  --lavender: #B5A2C7;
+  --olive: #62684D;
+  --burgundy: #6D323B;
+  --charcoal: #1B1816;
+  --wool: #E7DDD0;
 
   --background: var(--cream);
   --foreground: var(--chocolate);
@@ -45,13 +45,15 @@ html {
   scroll-behavior: smooth;
   background-color: var(--cream);
   color: var(--chocolate);
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   background-color: var(--cream);
   color: var(--chocolate);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -99,6 +101,35 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--rust);
+}
+
+/* Editorial marquee ticker */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Hide horizontal scrollbar for mobile quick-pill strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Respect reduced motion */

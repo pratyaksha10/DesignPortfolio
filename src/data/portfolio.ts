@@ -1,23 +1,12 @@
 export type PortfolioCategory =
   | "Knitwear Collections"
-  | "Fashion Illustrations"
-  | "Textile Experiments"
-  | "Technical Development";
-
-export type ArtworkVariant =
-  | "oversized-coat"
-  | "sculptural-sleeve"
-  | "draped-cape"
-  | "croquis-study"
-  | "cable-swatch"
-  | "jacquard-swatch"
-  | "lace-swatch"
-  | "technical-flat-cardigan"
-  | "technical-flat-pullover";
+  | "Print Design"
+  | "Fashion Illustrations";
 
 export interface ColourSwatch {
   name: string;
   hex: string;
+  pantone?: string;
   note?: string;
 }
 
@@ -25,18 +14,20 @@ export interface ProjectStage {
   title: string;
   description: string;
   annotation?: string;
-  artworkVariant?: ArtworkVariant;
-  imagePlaceholderLabel: string;
+  image?: string;
+  images?: string[];
 }
 
 export interface PortfolioProject {
+  number: string;
   slug: string;
   title: string;
+  subtitle: string;
   category: PortfolioCategory;
-  year?: string;
+  year: string;
   shortDescription: string;
-  artworkVariant: ArtworkVariant;
-  secondaryVariant?: ArtworkVariant;
+  coverImage: string;
+  secondaryImage?: string;
   aspectRatio: "portrait" | "landscape" | "square";
   annotation: string;
   tags: string[];
@@ -54,357 +45,402 @@ export interface PortfolioProject {
   };
 }
 
-/**
- * Structured portfolio entries.
- * All titles, descriptions, and visual slots are clearly marked as editable
- * placeholders ready to be populated from Shresth's Canva portfolio PDF and
- * high-resolution original artwork.
- */
 export const portfolioProjects: PortfolioProject[] = [
+  /* ═══════════════════════════════════════════════════
+     PROJECT 01 — TABLE TENNIS SPORTSWEAR "NEURAL REFLEX"
+  ═══════════════════════════════════════════════════ */
   {
-    slug: "collection-01-placeholder",
-    title: "[PLACEHOLDER: Collection 01 — Title]",
+    number: "01",
+    slug: "neural-reflex-table-tennis-sportswear",
+    title: "NEURAL REFLEX",
+    subtitle: "Table Tennis Sportswear",
     category: "Knitwear Collections",
-    year: "[Year]",
+    year: "2026",
     shortDescription:
-      "[PLACEHOLDER: Short concept description from Shresth's Canva portfolio for Collection 01.]",
-    artworkVariant: "oversized-coat",
-    secondaryVariant: "cable-swatch",
+      "Neural Reflex is a futuristic activewear concept inspired by the intense speed, sharp reflexes, and precision-driven movements of Table Tennis.",
+    coverImage: "/portfolio/page-03.jpg",
+    secondaryImage: "/portfolio/page-14.jpg",
     aspectRatio: "portrait",
-    annotation: "Look 01 — Oversized knit study (editable)",
-    tags: ["Collection", "Oversized Silhouette", "Hand-Drawn"],
+    annotation: "Project 01 — Competitive activewear",
+    tags: ["Table Tennis", "Sportswear", "Neural Reflex", "Range Plan"],
     colourStory: [
-      { name: "Warm Ivory", hex: "#F3EBDD", note: "Base undyed wool" },
-      { name: "Oatmeal", hex: "#DCCDB8", note: "Mid-tone rib" },
-      { name: "Muted Rust", hex: "#A45D43", note: "Accent stitch" },
-      { name: "Chocolate", hex: "#49362C", note: "Deep structure" },
+      { name: "Deep Navy", hex: "#1A2340", pantone: "2345 C" },
+      { name: "Vibrant Yellow", hex: "#EAB308", pantone: "123 C" },
+      { name: "Sky Mist", hex: "#93C5FD", pantone: "550 C" },
+      { name: "Muted Olive", hex: "#74785C", pantone: "451 C" },
+      { name: "Teal Slate", hex: "#0F4C5C", pantone: "7474 C" },
+      { name: "Warm Sand", hex: "#C2B2A3", pantone: "7604 C" },
     ],
     stages: {
       cover: {
-        title: "Collection Cover",
+        title: "Table Tennis Sportswear — Neural Reflex",
         description:
-          "[PLACEHOLDER: Hero editorial illustration or final garment photograph from Canva portfolio.]",
-        annotation: "Fig. 01 — Cover look",
-        artworkVariant: "oversized-coat",
-        imagePlaceholderLabel: "UPLOAD: Collection 01 Cover Illustration / Photo",
+          "Rapid response, competitive focus, precision motion, neural speed, dynamic balance. Project 01 explores competitive activewear engineered for high-speed table tennis gameplay.",
+        image: "/portfolio/page-03.jpg",
+        annotation: "PORTFOLIO | SHRESTH — PROJECT 01",
       },
       introduction: {
-        title: "Project Introduction",
+        title: "Theme / Concept: Neural Reflex",
         description:
-          "[PLACEHOLDER: Full collection concept, silhouette direction, and design narrative supplied by Shresth.]",
-        imagePlaceholderLabel: "Editable concept text",
+          "Neural Reflex is a futuristic activewear concept inspired by the intense speed, sharp reflexes, and precision-driven movements of Table Tennis. The theme explores the connection between the human nervous system and athletic performance, where rapid decision-making and controlled motion become the core of competitive focus. The visual language combines dynamic movement, digital energy, and technical precision to create a high-performance sports aesthetic. Keywords: Rapid Response, Precision Motion, Neural Speed, Dynamic Balance, Competitive Focus, Reflex Energy, Kinetic Performance, Adaptive Movement.",
+        images: ["/portfolio/page-04.jpg", "/portfolio/page-05.jpg"],
+        annotation: "Keywords & Pantone Colours (2345 C, 123 C, 550 C, 451 C, 7474 C, 7604 C)",
       },
       inspiration: {
-        title: "Visual Inspiration",
+        title: "Trend Study — Rise of Social & Leisure Sports Culture",
         description:
-          "[PLACEHOLDER: Primary research references, textures, and archival imagery.]",
-        annotation: "Ref. sheet A",
-        imagePlaceholderLabel: "UPLOAD: Inspiration & Research Plates",
+          "Women’s activewear is shifting beyond performance into a space of community, identity, and social connection. Sports are becoming a lifestyle and cultural movement, especially among Gen Z and Gen Alpha, where teams, fandom, and recreational play influence fashion aesthetics. Silhouettes: Layered training separates, cropped jerseys and fitted tops, oversized letterman jackets, sporty skirts, shorts, leggings, transitional indoor-to-outdoor activewear. Key Elements: Varsity graphics, letterman typography, badge and patch detailing, number placements, contrast paneling, athletic stripes, team logos and sporty trims.",
+        image: "/portfolio/page-06.jpg",
+        annotation: "Trend Study & Design Direction",
       },
       moodboard: {
-        title: "Moodboard",
+        title: "Consumer Profiles & Visual Board",
         description:
-          "[PLACEHOLDER: Collage-based moodboard combining surface references, proportions, and notes.]",
-        imagePlaceholderLabel: "UPLOAD: Moodboard Collage",
-      },
-      yarnResearch: {
-        title: "Yarn & Material Research",
-        description:
-          "[PLACEHOLDER: Yarn weights, fibre blends, and tension trials tested for this collection.]",
-        artworkVariant: "cable-swatch",
-        imagePlaceholderLabel: "UPLOAD: Yarn Windings & Material Swatches",
-      },
-      stitchExploration: {
-        title: "Stitch Exploration",
-        description:
-          "[PLACEHOLDER: Knitted stitch samples and macro surface studies.]",
-        artworkVariant: "cable-swatch",
-        imagePlaceholderLabel: "UPLOAD: Macro Stitch Samples",
-      },
-      fashionIllustrations: {
-        title: "Fashion Illustrations",
-        description:
-          "[PLACEHOLDER: Watercolour, pencil, and marker fashion figures for the collection.]",
-        artworkVariant: "croquis-study",
-        imagePlaceholderLabel: "UPLOAD: Original Fashion Illustrations",
+          "Consumer 1: Yash (30, Male, Table Tennis Player) — Slow living, eco conscious, buy less buy better; Earth tone casual, neutral wardrobe, modern traditional mix. Consumer 2: Manika Bhatra (31, Female, Table Tennis Player) — Active, health-conscious, fashion-forward; Sporty, modern, bold, youthful; Body-positive, sustainable, self-expressive, active-ready.",
+        images: ["/portfolio/page-07.jpg", "/portfolio/page-08.jpg"],
+        annotation: "Consumer Profiles & Visual Research",
       },
       technicalDevelopment: {
-        title: "Technical Development",
+        title: "Design Development (1–68) & Range Plan",
         description:
-          "[PLACEHOLDER: Front and back technical garment flats, construction callouts, and measurements.]",
-        artworkVariant: "technical-flat-cardigan",
-        imagePlaceholderLabel: "UPLOAD: Technical Garment Flats",
+          "68 exploratory design sketches translated into Range Plan technical flats and construction details: zipper, armhole finish, logo waistband detail, 2D patterns, panel print, flared skirt, button square cutout, polo t-shirt collar with placket, piping, raglan sleeve, side stripe panels, and elliptical cutout detail.",
+        images: [
+          "/portfolio/page-09.jpg",
+          "/portfolio/page-10.jpg",
+          "/portfolio/page-11.jpg",
+          "/portfolio/page-12.jpg",
+          "/portfolio/page-13.jpg",
+        ],
+        annotation: "Design Development, Range Plan & Construction Details",
       },
       finalOutcome: {
-        title: "Final Outcome",
+        title: "Final Lineup & Photoshoot",
         description:
-          "[PLACEHOLDER: Completed knitwear garments and editorial photography.]",
-        artworkVariant: "oversized-coat",
-        imagePlaceholderLabel: "UPLOAD: Final Garment Photography",
+          "Completed Neural Reflex final garment lineup and studio photoshoot showcasing the finished Table Tennis Sportswear collection.",
+        images: ["/portfolio/page-14.jpg", "/portfolio/page-15.jpg"],
+        annotation: "Final Lineup & Photoshoot",
       },
     },
   },
+
+  /* ═══════════════════════════════════════════════════
+     PROJECT 02 — PRAHAR (BOXING COSTUME)
+  ═══════════════════════════════════════════════════ */
   {
-    slug: "collection-02-placeholder",
-    title: "[PLACEHOLDER: Collection 02 — Sculptural Form]",
+    number: "02",
+    slug: "prahar-boxing-costume",
+    title: "PRAHAR",
+    subtitle: "Boxing Costume Design",
     category: "Knitwear Collections",
-    year: "[Year]",
+    year: "2026",
     shortDescription:
-      "[PLACEHOLDER: Short concept description for Shresth's second knitwear collection.]",
-    artworkVariant: "sculptural-sleeve",
-    secondaryVariant: "lace-swatch",
+      "Memory Maker — driven by the desire to touch and experience real things, IRL. Embodying the soft glow of ’70s nostalgia through warm tones, tactile materials and analogue souvenirs.",
+    coverImage: "/portfolio/page-16.jpg",
+    secondaryImage: "/portfolio/page-30.jpg",
     aspectRatio: "portrait",
-    annotation: "Dramatic sleeve volume & drape",
-    tags: ["Collection", "Sculptural", "Draping"],
-    colourStory: [
-      { name: "Charcoal", hex: "#282725", note: "Deep ground" },
-      { name: "Burgundy", hex: "#713B43", note: "Rich accent" },
-      { name: "Dusty Lavender", hex: "#B8A7C9", note: "Soft contrast" },
-      { name: "Cream", hex: "#FAF7F0", note: "Highlight" },
-    ],
+    annotation: "Project 02 — Combat sportswear",
+    tags: ["Boxing Costume", "Memory Maker", "Distortion", "SS/27"],
     stages: {
       cover: {
-        title: "Collection Cover",
+        title: "PRAHAR — Boxing Costume",
         description:
-          "[PLACEHOLDER: Cover artwork for Collection 02.]",
-        artworkVariant: "sculptural-sleeve",
-        imagePlaceholderLabel: "UPLOAD: Collection 02 Cover Artwork",
+          "Project 02 explores combat-sport costume design through tactile nostalgia, motion distortion, and high-impact performance silhouettes.",
+        image: "/portfolio/page-16.jpg",
+        annotation: "PORTFOLIO | SHRESTH — PROJECT 02",
       },
       introduction: {
-        title: "Project Introduction",
+        title: "Concept: Memory Maker & Distortion",
         description:
-          "[PLACEHOLDER: Concept statement for Collection 02.]",
-        imagePlaceholderLabel: "Editable concept text",
+          "Memory Maker (SS/27): Driven by the desire to touch and experience real things, IRL. This theme embodies the soft glow of ’70s nostalgia through warm tones, tactile materials and analogue souvenirs. Design strategies: Reference experiences through badges, raised embroidery and textures; use unexpected materials and textures in performance apparel, such as wool and plaids; incorporate block stripes and retro slogans and motifs. Distortion Keywords: Afterimage & Echo, Speed & Movement, Reflex & Transition, Rhythm & Sequence, Blur & Distortion, Memory.",
+        images: [
+          "/portfolio/page-17.jpg",
+          "/portfolio/page-18.jpg",
+          "/portfolio/page-19.jpg",
+        ],
+        annotation: "Memory Maker SS/27 & Distortion Study",
+      },
+      inspiration: {
+        title: "Look Board & Client Profile",
+        description:
+          "Look Board references: Dolce & Gabbana Spring 2022 Menswear, Sibling Fall/Winter 2016, Fenty Puma by Rihanna NYFW 2016, Nasir Mazhar, KTZ Spring 2015 Menswear. Client Profile (Age 15–35, Male & Female — Students, Amateur Boxers, Professional Athletes, Coaches, Fitness Enthusiasts): Active and sports-oriented, regular training and gym sessions, values durable breathable fabrics, comfortable flexible fit, and affordable performance apparel.",
+        images: ["/portfolio/page-20.jpg", "/portfolio/page-21.jpg"],
+        annotation: "Look Board & Client Profile",
       },
       moodboard: {
-        title: "Moodboard",
+        title: "Print Development",
         description:
-          "[PLACEHOLDER: Moodboard composition for Collection 02.]",
-        imagePlaceholderLabel: "UPLOAD: Collection 02 Moodboard",
-      },
-      stitchExploration: {
-        title: "Stitch Exploration",
-        description:
-          "[PLACEHOLDER: Openwork and structural stitch experiments.]",
-        artworkVariant: "lace-swatch",
-        imagePlaceholderLabel: "UPLOAD: Stitch Samples",
-      },
-      fashionIllustrations: {
-        title: "Fashion Illustrations",
-        description:
-          "[PLACEHOLDER: Silhouette studies and garment renderings.]",
-        artworkVariant: "sculptural-sleeve",
-        imagePlaceholderLabel: "UPLOAD: Fashion Figures",
-      },
-      finalOutcome: {
-        title: "Final Outcome",
-        description:
-          "[PLACEHOLDER: Final collection imagery.]",
-        artworkVariant: "draped-cape",
-        imagePlaceholderLabel: "UPLOAD: Final Collection Photos",
-      },
-    },
-  },
-  {
-    slug: "illustration-series-01",
-    title: "[PLACEHOLDER: Knitwear Croquis & Watercolour Series]",
-    category: "Fashion Illustrations",
-    year: "[Year]",
-    shortDescription:
-      "[PLACEHOLDER: Hand-drawn fashion figures, watercolour washes, and pencil studies exploring oversized knitwear.]",
-    artworkVariant: "croquis-study",
-    aspectRatio: "portrait",
-    annotation: "Pencil + ink + watercolour wash",
-    tags: ["Croquis", "Watercolour", "Pencil Sketch"],
-    colourStory: [
-      { name: "Cream", hex: "#FAF7F0" },
-      { name: "Oatmeal", hex: "#DCCDB8" },
-      { name: "Muted Rust", hex: "#A45D43" },
-    ],
-    stages: {
-      cover: {
-        title: "Illustration Plate",
-        description:
-          "[PLACEHOLDER: High-resolution scan of original fashion illustration.]",
-        artworkVariant: "croquis-study",
-        imagePlaceholderLabel: "UPLOAD: Original Illustration Scan",
-      },
-      introduction: {
-        title: "Illustration Notes",
-        description:
-          "[PLACEHOLDER: Mediums used, garment proportion studies, and sketchbook context.]",
-        imagePlaceholderLabel: "Editable illustration notes",
-      },
-      fashionIllustrations: {
-        title: "Garment Variations",
-        description:
-          "[PLACEHOLDER: Sequential croquis and marker/watercolour variations.]",
-        artworkVariant: "draped-cape",
-        imagePlaceholderLabel: "UPLOAD: Additional Sketchbook Pages",
-      },
-    },
-  },
-  {
-    slug: "illustration-series-02",
-    title: "[PLACEHOLDER: Draped Silhouette & Ink Studies]",
-    category: "Fashion Illustrations",
-    year: "[Year]",
-    shortDescription:
-      "[PLACEHOLDER: Expressive line-work and layered knitwear drape illustrations.]",
-    artworkVariant: "draped-cape",
-    aspectRatio: "portrait",
-    annotation: "Ink contour & layered volume",
-    tags: ["Ink", "Silhouette", "Draping"],
-    stages: {
-      cover: {
-        title: "Illustration Plate",
-        description: "[PLACEHOLDER: Draped silhouette illustration.]",
-        artworkVariant: "draped-cape",
-        imagePlaceholderLabel: "UPLOAD: Draped Silhouette Illustration",
-      },
-      introduction: {
-        title: "Study Notes",
-        description:
-          "[PLACEHOLDER: Notes on movement, drape, and proportion.]",
-        imagePlaceholderLabel: "Editable study notes",
-      },
-    },
-  },
-  {
-    slug: "textile-experiment-01",
-    title: "[PLACEHOLDER: Cable & Relief Surface Study]",
-    category: "Textile Experiments",
-    year: "[Year]",
-    shortDescription:
-      "[PLACEHOLDER: Macro exploration of twisted cables, yarn tension, and sculptural surface relief.]",
-    artworkVariant: "cable-swatch",
-    aspectRatio: "square",
-    annotation: "Swatch #04 — Relief tension",
-    tags: ["Swatch", "Cable", "Macro Texture"],
-    colourStory: [
-      { name: "Natural Wool", hex: "#E4D8C8" },
-      { name: "Warm Ivory", hex: "#F3EBDD" },
-      { name: "Chocolate", hex: "#49362C" },
-    ],
-    stages: {
-      cover: {
-        title: "Macro Swatch",
-        description: "[PLACEHOLDER: Macro photograph of knitted swatch.]",
-        artworkVariant: "cable-swatch",
-        imagePlaceholderLabel: "UPLOAD: Macro Swatch Photo",
-      },
-      introduction: {
-        title: "Experiment Overview",
-        description:
-          "[PLACEHOLDER: Yarn specification, needle/machine gauge, and tactile observations.]",
-        imagePlaceholderLabel: "Editable swatch notes",
-      },
-      yarnResearch: {
-        title: "Yarn Selection",
-        description:
-          "[PLACEHOLDER: Actual yarn and fibre composition used in this swatch.]",
-        artworkVariant: "cable-swatch",
-        imagePlaceholderLabel: "UPLOAD: Yarn Sample",
-      },
-      stitchExploration: {
-        title: "Structure & Surface",
-        description:
-          "[PLACEHOLDER: Close-up stitch behaviour and elasticity notes.]",
-        artworkVariant: "cable-swatch",
-        imagePlaceholderLabel: "UPLOAD: Close-up Detail",
-      },
-    },
-  },
-  {
-    slug: "textile-experiment-02",
-    title: "[PLACEHOLDER: Jacquard & Colour Study]",
-    category: "Textile Experiments",
-    year: "[Year]",
-    shortDescription:
-      "[PLACEHOLDER: Multi-colour jacquard and intarsia motif sampling.]",
-    artworkVariant: "jacquard-swatch",
-    aspectRatio: "square",
-    annotation: "Colourway trial — Rust & Olive",
-    tags: ["Jacquard", "Colour Study", "Intarsia"],
-    colourStory: [
-      { name: "Olive", hex: "#74785C" },
-      { name: "Muted Rust", hex: "#A45D43" },
-      { name: "Warm Ivory", hex: "#F3EBDD" },
-      { name: "Burgundy", hex: "#713B43" },
-    ],
-    stages: {
-      cover: {
-        title: "Colour & Jacquard Sample",
-        description: "[PLACEHOLDER: Jacquard knitted sample photograph.]",
-        artworkVariant: "jacquard-swatch",
-        imagePlaceholderLabel: "UPLOAD: Jacquard Sample Photo",
-      },
-      introduction: {
-        title: "Colour & Motif Notes",
-        description:
-          "[PLACEHOLDER: Notes on yarn tension, float control, and colour interaction.]",
-        imagePlaceholderLabel: "Editable colour study notes",
-      },
-    },
-  },
-  {
-    slug: "technical-dev-01",
-    title: "[PLACEHOLDER: Oversized Cardigan — Technical Flats]",
-    category: "Technical Development",
-    year: "[Year]",
-    shortDescription:
-      "[PLACEHOLDER: Front and back technical flats, rib trim specifications, and stitch placement.]",
-    artworkVariant: "technical-flat-cardigan",
-    aspectRatio: "landscape",
-    annotation: "Front / Back spec — Gauge & trim",
-    tags: ["Technical Flat", "Front & Back", "Construction"],
-    stages: {
-      cover: {
-        title: "Technical Drawing",
-        description:
-          "[PLACEHOLDER: Front and back garment flat from Shresth's portfolio.]",
-        artworkVariant: "technical-flat-cardigan",
-        imagePlaceholderLabel: "UPLOAD: Technical Flat Drawing",
-      },
-      introduction: {
-        title: "Construction Overview",
-        description:
-          "[PLACEHOLDER: Garment measurements, seam finishes, and linking details if supplied.]",
-        imagePlaceholderLabel: "Editable spec notes",
+          "Custom print explorations translating afterimage distortion, boxing ring energy, and tactile retro motifs onto performance textiles.",
+        image: "/portfolio/page-22.jpg",
+        annotation: "Print Development",
       },
       technicalDevelopment: {
-        title: "Construction & Stitch Diagram",
+        title: "Design Development (1–15) & Flats with Print",
         description:
-          "[PLACEHOLDER: Detailed callouts for neckline, placket, and cuff ribbing.]",
-        artworkVariant: "technical-flat-cardigan",
-        imagePlaceholderLabel: "UPLOAD: Detail Callout Sheet",
+          "15 numbered boxing costume design developments followed by detailed garment flats integrated with custom print placements.",
+        images: [
+          "/portfolio/page-23.jpg",
+          "/portfolio/page-24.jpg",
+          "/portfolio/page-25.jpg",
+          "/portfolio/page-26.jpg",
+        ],
+        annotation: "Design Development No. 1–15 & Flats with Print",
+      },
+      finalOutcome: {
+        title: "Final Looks & AI Generated Photoshoot",
+        description:
+          "Final PRAHAR boxing costume presentation sheets and AI-generated editorial photoshoot visualizing the garments in motion.",
+        images: [
+          "/portfolio/page-27.jpg",
+          "/portfolio/page-28.jpg",
+          "/portfolio/page-29.jpg",
+          "/portfolio/page-30.jpg",
+        ],
+        annotation: "Final Garment Sheets & AI Generated Photoshoot",
       },
     },
   },
+
+  /* ═══════════════════════════════════════════════════
+     PROJECT 03 — SUTRA (HAND FLAT KNITTING — ROMANTIC NOMAD)
+  ═══════════════════════════════════════════════════ */
   {
-    slug: "technical-dev-02",
-    title: "[PLACEHOLDER: Structured Pullover — Pattern & Flats]",
-    category: "Technical Development",
-    year: "[Year]",
+    number: "03",
+    slug: "sutra-hand-flat-knitting",
+    title: "SUTRA",
+    subtitle: "Hand Flat Knitting — Romantic Nomad",
+    category: "Knitwear Collections",
+    year: "2026",
     shortDescription:
-      "[PLACEHOLDER: Technical flat, raglan/drop-shoulder construction notes, and stitch diagram.]",
-    artworkVariant: "technical-flat-pullover",
-    aspectRatio: "landscape",
-    annotation: "Pattern diagram & spec",
-    tags: ["Garment Spec", "Pattern", "Diagram"],
+      "“WHERE FREEDOM MEETS ROMANCE IN MOTION.” The Romantic Nomad theme explores a lifestyle rooted in freedom, exploration, and emotional connection to place and self through hand flat knitting.",
+    coverImage: "/portfolio/page-31.jpg",
+    secondaryImage: "/portfolio/page-32.jpg",
+    aspectRatio: "portrait",
+    annotation: "Project 03 — Hand flat knitting",
+    tags: ["Hand Flat Knitting", "Romantic Nomad", "SUTRA", "Knitwear"],
     stages: {
       cover: {
-        title: "Technical Flat",
-        description: "[PLACEHOLDER: Pullover technical flat.]",
-        artworkVariant: "technical-flat-pullover",
-        imagePlaceholderLabel: "UPLOAD: Pullover Technical Flat",
+        title: "SUTRA — Hand Flat Knitting",
+        description:
+          "Project 03 investigates hand flat knitting craftsmanship, stitch structure, and tactile drape under the Romantic Nomad theme.",
+        image: "/portfolio/page-31.jpg",
+        annotation: "PORTFOLIO | SHRESTH — PROJECT 03",
       },
       introduction: {
-        title: "Specification Notes",
+        title: "Theme: Romantic Nomad",
         description:
-          "[PLACEHOLDER: Garment measurements and construction sequence.]",
-        imagePlaceholderLabel: "Editable spec notes",
+          "“WHERE FREEDOM MEETS ROMANCE IN MOTION.” The Romantic Nomad theme explores a lifestyle rooted in freedom, exploration, and emotional connection to place and self. It captures the poetry of travel through nostalgic elements, natural textures, and layered visuals that suggest motion and journey. The theme balances romance and practicality, creating an atmosphere that feels calm, adventurous, and deeply personal.",
+        image: "/portfolio/page-32.jpg",
+        annotation: "Romantic Nomad Theme Statement",
+      },
+      stitchExploration: {
+        title: "Hand Flat Knitting Swatches & Structure Studies",
+        description:
+          "Hand flat knitted textile developments exploring gauge, yarn tension, surface relief, and organic movement.",
+        images: ["/portfolio/page-33.jpg", "/portfolio/page-34.jpg"],
+        annotation: "Hand Flat Knitting Exploration",
+      },
+      finalOutcome: {
+        title: "Final Hand Flat Knitted Outcome",
+        description:
+          "Completed hand flat knitting ensemble and tactile textile presentation for SUTRA.",
+        image: "/portfolio/page-35.jpg",
+        annotation: "Final Presentation",
+      },
+    },
+  },
+
+  /* ═══════════════════════════════════════════════════
+     PROJECT 04 — JHALAK (PRINT DESIGN — CHHAP)
+  ═══════════════════════════════════════════════════ */
+  {
+    number: "04",
+    slug: "jhalak-print-design",
+    title: "JHALAK",
+    subtitle: "Print Design — Chhap",
+    category: "Print Design",
+    year: "2026",
+    shortDescription:
+      "Three SS 2027 print design capsules under Metamorphosis: Floating Dreams (Toddler Wear), Rewind Rhythm (Women’s Swimwear), and Ecological Reorientation (Men’s Casual Wear).",
+    coverImage: "/portfolio/page-36.jpg",
+    secondaryImage: "/portfolio/page-44.jpg",
+    aspectRatio: "landscape",
+    annotation: "Project 04 — Print design & repeats",
+    tags: ["Print Design", "Floating Dreams", "Rewind Rhythm", "Ecological Reorientation"],
+    colourStory: [
+      { name: "Sky Mist", hex: "#93C5FD", pantone: "550 C" },
+      { name: "Ochre Earth", hex: "#B58D3D", pantone: "1245 C" },
+      { name: "Warm Parchment", hex: "#D6D1C4", pantone: "7527 C" },
+      { name: "Sage Moss", hex: "#768247", pantone: "7495 C" },
+      { name: "Warm Taupe", hex: "#C2B2A3", pantone: "7604 C" },
+      { name: "Olive Stone", hex: "#74785C", pantone: "451 C" },
+    ],
+    stages: {
+      cover: {
+        title: "JHALAK — Print Design Collection",
+        description:
+          "Project 04 brings together three distinct SS 2027 print stories — Floating Dreams, Rewind Rhythm, and Ecological Reorientation — spanning traditional repeat development and AI-assisted print exploration.",
+        image: "/portfolio/page-36.jpg",
+        annotation: "PORTFOLIO | SHRESTH — PROJECT 04",
+      },
+      introduction: {
+        title: "Capsule I — Floating Dreams (Toddler Wear SS 2027)",
+        description:
+          "Inspired by Claude Monet’s Water Lilies, Floating Dreams explores soft watercolor florals, floating lily motifs, coral forms, gentle ripples, fish, and water reflections through dreamy pastel colours. Keywords: Dreamy Softness, Playful Fluidity, Pastel Harmony, Ethereal Glow, Whimsical Fantasy. Includes Metamorphosis final prints, print developments, and AI-assisted explorations.",
+        images: [
+          "/portfolio/page-37.jpg",
+          "/portfolio/page-38.jpg",
+          "/portfolio/page-39.jpg",
+          "/portfolio/page-40.jpg",
+          "/portfolio/page-41.jpg",
+        ],
+        annotation: "Floating Dreams, Print Developments & AI-Assisted",
+      },
+      inspiration: {
+        title: "Capsule II — Rewind Rhythm (Women’s Swimwear SS 2027)",
+        description:
+          "Inspired by the nostalgia of 1970s–1990s music and retro fashion — stars, disco balls, vibrant lights, and soundwaves. The collection brings together bold florals, checkerboards, disco swirls, soundwaves, and pixelated patterns celebrating movement, individuality, confidence, and self-expression. Keywords: Retro, Glamour, Colourful, Energetic, Playful.",
+        images: [
+          "/portfolio/page-42.jpg",
+          "/portfolio/page-43.jpg",
+          "/portfolio/page-44.jpg",
+          "/portfolio/page-45.jpg",
+          "/portfolio/page-46.jpg",
+        ],
+        annotation: "Rewind Rhythm, Print Developments & AI-Assisted",
+      },
+      finalOutcome: {
+        title: "Capsule III — Ecological Reorientation (Men’s Casual Wear SS 2027)",
+        description:
+          "Influenced by sustainability, slow living, and environmental consciousness. Inspired by solar panels, industrial emissions, tyre marks, and aquatic elements, the prints combine organic forms, earthy textures, botanical motifs, and minimal geometric patterns. Keywords: Unstructured, Restoration, Ethereal Atmosphere, Textural Complexity. Pantones: 550 C, 1245 C, 7527C, 7495 C, 7604 C, 451 C.",
+        images: [
+          "/portfolio/page-47.jpg",
+          "/portfolio/page-48.jpg",
+          "/portfolio/page-49.jpg",
+          "/portfolio/page-50.jpg",
+          "/portfolio/page-51.jpg",
+        ],
+        annotation: "Ecological Reorientation, Final Prints & AI-Assisted",
+      },
+    },
+  },
+
+  /* ═══════════════════════════════════════════════════
+     PROJECT 05 — ILLUSTRATION SERIES (WARANGAL CRAFT CLUSTER)
+  ═══════════════════════════════════════════════════ */
+  {
+    number: "05",
+    slug: "warangal-illustration-series",
+    title: "ILLUSTRATION",
+    subtitle: "Warangal Craft Cluster Field Studies",
+    category: "Fashion Illustrations",
+    year: "2026",
+    shortDescription:
+      "Six original illustrations documenting rural childhood, Muggu morning rituals, Hyderabad street culture, yarn preparation, and Warangal Durrie craft heritage.",
+    coverImage: "/portfolio/page-52.jpg",
+    secondaryImage: "/portfolio/page-57.jpg",
+    aspectRatio: "portrait",
+    annotation: "Project 05 — Craft cluster field studies",
+    tags: ["Illustration", "Warangal", "Durrie Heritage", "Field Study"],
+    stages: {
+      cover: {
+        title: "Illustration Series — Warangal & Hyderabad",
+        description:
+          "Six narrative illustrations rooted in first-hand observation during the Warangal Craft Cluster visit and surrounding cultural experiences.",
+        image: "/portfolio/page-52.jpg",
+        annotation: "PORTFOLIO | SHRESTH — PROJECT 05",
+      },
+      introduction: {
+        title: "Illustration 01 — Children’s Farewell (Warangal)",
+        description:
+          "This illustration captures a heartwarming moment from our craft cluster visit to Warangal, where children wave goodbye while looking towards the camera. Inspired by the warmth of village life, the artwork reflects the simplicity, innocence and joyful spirit of rural childhood. It is a visual memory of the people, culture and experiences we encountered during our field visit.",
+        image: "/portfolio/page-53.jpg",
+        annotation: "Rural childhood & field memory",
+      },
+      inspiration: {
+        title: "Illustration 02 — Morning Muggu Tradition",
+        description:
+          "This illustration depicts the morning tradition of Muggu (traditional rangoli) in Warangal, Telangana, where women draw intricate patterns using rice flour at the entrance of their homes, usually around 6 AM. The artwork also captures a playful hen from our artisan’s household, freely roaming around and accidentally disturbing a freshly drawn Muggu, reflecting the charm and simplicity of everyday village life.",
+        image: "/portfolio/page-54.jpg",
+        annotation: "6 AM Muggu ritual & playful hen",
+      },
+      moodboard: {
+        title: "Illustration 03 — Hyderabad Street Culture",
+        description:
+          "This illustration captures Hyderabad’s vibrant street culture, local food traditions and everyday charm. I incorporated iconic elements like an Irani Chai stall, a Chicken Biryani handi and local surroundings. To add a fun, playful touch, I illustrated a chicken running away after spotting the biryani handi. I aimed to portray the city’s unique character.",
+        image: "/portfolio/page-55.jpg",
+        annotation: "Irani Chai stall & Chicken Biryani handi",
+      },
+      fashionIllustrations: {
+        title: "Illustrations 04–06 — Durrie Motifs, Yarn Winding & Village Life",
+        description:
+          "Three further field studies: a hen resting on a clothesline surrounded by drying garments adorned with traditional Warangal Durrie-inspired motifs; an artisan winding yarn onto a small tin cone for shuttle weaving alongside a playful hen interacting with loose yarn, Warangal Durrie wall motifs, and a hanging Nazar Raksha Kavach; and children playing together with a coconut seller on his bicycle framed by Warangal Durrie motifs on walls and stairs.",
+        images: [
+          "/portfolio/page-56.jpg",
+          "/portfolio/page-57.jpg",
+          "/portfolio/page-58.jpg",
+        ],
+        annotation: "Warangal Durrie Craft & Artisan Households",
       },
     },
   },
 ];
+
+export interface LookbookPage {
+  page: number;
+  src: string;
+  section: string;
+  label: string;
+}
+
+const sectionPlateCounters: Record<string, number> = {};
+
+export const allLookbookPages: LookbookPage[] = Array.from({ length: 60 }, (_, idx) => {
+  const page = idx + 1;
+  const padded = String(page).padStart(2, "0");
+  let section = "Introduction";
+  let titlePrefix = "Portfolio Plate";
+
+  if (page === 1) {
+    section = "Designer Profile";
+    titlePrefix = "About Me, Education, Experience & Skills";
+  } else if (page === 2) {
+    section = "Contents";
+    titlePrefix = "Portfolio Contents (Projects 01–05)";
+  } else if (page >= 3 && page <= 15) {
+    section = "01 · Neural Reflex";
+    titlePrefix = "Table Tennis Sportswear";
+  } else if (page >= 16 && page <= 30) {
+    section = "02 · Prahar";
+    titlePrefix = "Boxing Costume";
+  } else if (page >= 31 && page <= 35) {
+    section = "03 · Sutra";
+    titlePrefix = "Hand Flat Knitting (Romantic Nomad)";
+  } else if (page >= 36 && page <= 51) {
+    section = "04 · Jhalak";
+    titlePrefix = "Print Design Collection";
+  } else if (page >= 52 && page <= 58) {
+    section = "05 · Illustration";
+    titlePrefix = "Warangal Craft Cluster";
+  } else if (page === 59) {
+    section = "Contact";
+    titlePrefix = "Shresth — NIFT, New Delhi Contact";
+  } else if (page === 60) {
+    section = "Back Cover";
+    titlePrefix = "2026 · SHRESTH · Knitwear Design · NIFT DELHI";
+  }
+
+  sectionPlateCounters[section] = (sectionPlateCounters[section] || 0) + 1;
+  const secCount = String(sectionPlateCounters[section]).padStart(2, "0");
+
+  const label =
+    page <= 2 || page >= 59
+      ? titlePrefix
+      : `${titlePrefix} — ${secCount}`;
+
+  return {
+    page,
+    src: `/portfolio/page-${padded}.jpg`,
+    section,
+    label,
+  };
+});

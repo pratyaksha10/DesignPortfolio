@@ -1,6 +1,5 @@
 import React from "react";
 import AboutDesigner from "@/components/AboutDesigner";
-import MaterialResearch from "@/components/MaterialResearch";
 import ContactSection from "@/components/ContactSection";
 
 export const metadata = {
@@ -21,7 +20,6 @@ export default function AboutPage() {
         </div>
       </div>
       <AboutDesigner />
-      <MaterialResearch />
       <ContactSection />
     </>
   );

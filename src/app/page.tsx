@@ -1,11 +1,10 @@
 import React from "react";
 import HeroSection from "@/components/HeroSection";
 import AboutDesigner from "@/components/AboutDesigner";
+import ContentsShowcase from "@/components/ContentsShowcase";
 import ProjectGallery from "@/components/ProjectGallery";
-import CoutureShowcase from "@/components/CoutureShowcase";
 import DesignProcess from "@/components/DesignProcess";
-import StitchLibrary from "@/components/StitchLibrary";
-import MaterialResearch from "@/components/MaterialResearch";
+import LookbookArchive from "@/components/LookbookArchive";
 import ContactSection from "@/components/ContactSection";
 
 export default function HomePage() {
@@ -13,11 +12,10 @@ export default function HomePage() {
     <>
       <HeroSection />
       <AboutDesigner />
-      <ProjectGallery compact />
-      <CoutureShowcase />
+      <ContentsShowcase />
+      <ProjectGallery />
       <DesignProcess />
-      <StitchLibrary />
-      <MaterialResearch />
+      <LookbookArchive />
       <ContactSection />
     </>
   );

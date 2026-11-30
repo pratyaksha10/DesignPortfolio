@@ -27,28 +27,32 @@ export default function Footer() {
           aria-label="Footer Navigation"
           className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs tracking-[0.2em] uppercase text-chocolate/80"
         >
-          <Link href="/" className="hover:text-rust transition-colors">
+          <a href="#home" className="hover:text-rust transition-colors">
             HOME
-          </Link>
+          </a>
           <span className="text-oatmeal">/</span>
-          <Link href="/about" className="hover:text-rust transition-colors">
+          <a href="#about" className="hover:text-rust transition-colors">
             ABOUT
-          </Link>
+          </a>
           <span className="text-oatmeal">/</span>
-          <Link
-            href="/portfolio"
+          <a
+            href="#portfolio"
             className="hover:text-rust transition-colors"
           >
             PORTFOLIO
-          </Link>
+          </a>
           <span className="text-oatmeal">/</span>
-          <Link href="/process" className="hover:text-rust transition-colors">
+          <a href="#process" className="hover:text-rust transition-colors">
             PROCESS
-          </Link>
+          </a>
           <span className="text-oatmeal">/</span>
-          <Link href="/contact" className="hover:text-rust transition-colors">
+          <a href="#lookbook" className="hover:text-rust transition-colors">
+            LOOKBOOK
+          </a>
+          <span className="text-oatmeal">/</span>
+          <a href="#contact" className="hover:text-rust transition-colors">
             CONTACT
-          </Link>
+          </a>
         </nav>
       </div>
 
@@ -57,7 +61,6 @@ export default function Footer() {
           © 2026 SHRESTH. All original illustrations &amp;
           knitwear designs reserved.
         </span>
-        <span>[PLACEHOLDER: Ready for Canva portfolio artwork integration]</span>
       </div>
     </footer>
   );
