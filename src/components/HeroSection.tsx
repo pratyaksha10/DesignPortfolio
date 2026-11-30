@@ -176,7 +176,8 @@ export default function HeroSection() {
                     alt="SHRESTH Portfolio — Neural Reflex Table Tennis Sportswear"
                     fill
                     className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                    priority
+                    loading="eager"
+                    preload
                     sizes="(max-width:768px) 100vw, 55vw"
                   />
                   <div className="absolute bottom-3 left-3 font-hand text-lg text-cream bg-charcoal/80 backdrop-blur-xs px-3.5 py-1 flex items-center gap-2">
