@@ -134,41 +134,48 @@ export default function AboutDesigner() {
   return (
     <section
       id="about"
-      className="py-12 sm:py-14 px-6 lg:px-10 atelier-bg-linen border-b border-oatmeal/60 scroll-mt-20"
+      className="py-12 sm:py-16 px-5 sm:px-6 lg:px-10 atelier-bg-linen border-b border-oatmeal/60 scroll-mt-20"
     >
       <div className="mx-auto max-w-6xl space-y-6">
-        {/* Aligned Section Header & Single Introduction */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* Left Column: About Me Intro + Animated Software Toolkit */}
-          <div className="lg:col-span-5 space-y-4">
+        {/* Top Aligned Section Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-40px" }}
+          transition={{ duration: 0.5 }}
+          className="border-b border-oatmeal/70 pb-5 flex flex-col md:flex-row md:items-end justify-between gap-3"
+        >
+          <div>
+            <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-rust mb-1.5">
+              About Me
+            </p>
+            <h2 className="font-serif text-3xl sm:text-5xl text-chocolate leading-[1.06]">
+              {designerProfile.aboutHeading}
+            </h2>
+          </div>
+          <p className="font-hand text-xl text-rust">
+            NIFT, New Delhi · Knitwear Design
+          </p>
+        </motion.div>
+
+        {/* Balanced 2-Column Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+          {/* Left Column: Intro Box + Animated Software Toolkit */}
+          <div className="lg:col-span-5 space-y-5">
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.5, delay: 0.06 }}
+              className="bg-cream/90 border border-oatmeal p-4 sm:p-5 shadow-xs"
             >
-              <p className="font-mono text-[11px] tracking-[0.28em] uppercase text-rust mb-2">
-                About Me
-              </p>
-              <h2 className="font-serif text-4xl sm:text-5xl text-chocolate leading-[1.06]">
-                {designerProfile.aboutHeading}
-              </h2>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: -12 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.55, delay: 0.08 }}
-              className="border-l-2 border-rust/70 pl-4 py-0.5"
-            >
-              <p className="text-sm sm:text-base leading-relaxed text-chocolate/85">
+              <p className="border-l-2 border-rust/75 pl-4 text-sm sm:text-base leading-relaxed text-chocolate/85">
                 {designerProfile.aboutIntro}
               </p>
             </motion.div>
 
             {/* Animated Software Toolkit Logos */}
-            <div className="bg-cream/85 border border-oatmeal p-5">
+            <div className="bg-cream/90 border border-oatmeal p-4 sm:p-5 shadow-xs">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-mono text-[10px] tracking-[0.24em] uppercase text-rust">
                   Software Toolkit
@@ -224,7 +231,7 @@ export default function AboutDesigner() {
             <div
               role="tablist"
               aria-label="Designer background details"
-              className="flex flex-wrap gap-2 border-b border-oatmeal/70 pb-3"
+              className="flex flex-wrap gap-2 pb-1"
             >
               {tabs.map((tab) => {
                 const isActive = activeTab === tab.key;
@@ -235,11 +242,10 @@ export default function AboutDesigner() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveTab(tab.key)}
-                    className={`px-3 sm:px-4 py-2 font-mono text-[9px] sm:text-[10px] tracking-[0.14em] sm:tracking-[0.2em] uppercase border transition-all duration-300 ${
-                      isActive
+                    className={`px-3 sm:px-4 py-2 font-mono text-[9px] sm:text-[10px] tracking-[0.14em] sm:tracking-[0.2em] uppercase border transition-all duration-300 ${isActive
                         ? "bg-charcoal text-cream border-charcoal"
                         : "bg-cream/80 text-chocolate/75 border-oatmeal hover:border-rust hover:text-rust"
-                    }`}
+                      }`}
                   >
                     {tab.label}
                   </button>
@@ -369,46 +375,6 @@ export default function AboutDesigner() {
                 </motion.div>
               )}
             </AnimatePresence>
-
-            {/* Creative Animated Atelier Stitch Rhythm */}
-            <div className="pt-1">
-              <div className="bg-cream/85 border border-oatmeal/80 px-3.5 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-rust">
-                    Atelier Rhythm
-                  </span>
-                  <span className="font-hand text-base text-chocolate/70">
-                    Knit · Texture · Form
-                  </span>
-                </div>
-
-                {/* Animated interlocking knit-loop gauge bars */}
-                <div className="flex items-end gap-1.5 h-5" aria-hidden="true">
-                  {[0.55, 0.9, 0.65, 1, 0.7, 0.85, 0.5, 0.95, 0.6].map((h, i) => (
-                    <motion.span
-                      key={i}
-                      animate={{
-                        scaleY: [h, 1, h * 0.55, h],
-                        opacity: [0.55, 1, 0.65, 0.55],
-                      }}
-                      transition={{
-                        duration: 2.2,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                        delay: i * 0.14,
-                      }}
-                      className={`w-1 h-5 origin-bottom rounded-full ${
-                        i % 3 === 0
-                          ? "bg-rust"
-                          : i % 3 === 1
-                          ? "bg-chocolate/70"
-                          : "bg-olive"
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </div>
