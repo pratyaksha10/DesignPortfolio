@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function IntroSequence() {
@@ -50,31 +51,41 @@ export default function IntroSequence() {
             }}
           />
 
-          {/* Animated Continuous Knit Thread */}
-          <svg
-            viewBox="0 0 640 160"
-            className="w-full max-w-xl h-32 mb-5 relative z-10"
-            fill="none"
+          {/* Animated Designer Illustration Medallion */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.78, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 mb-6 flex items-center justify-center"
           >
-            <motion.path
-              d="M 10 95 C 95 95, 130 22, 205 22 C 280 22, 265 132, 205 132 C 145 132, 175 80, 315 80 C 425 80, 445 36, 495 80 C 545 124, 585 80, 630 80"
-              stroke="#9E4F37"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              initial={{ pathLength: 0, opacity: 0.3 }}
-              animate={{ pathLength: 1, opacity: 1 }}
-              transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-            />
-            <motion.path
-              d="M 20 112 C 145 126, 245 48, 360 90 C 470 130, 540 58, 625 88"
-              stroke="#DDD0BE"
-              strokeWidth="1"
-              strokeDasharray="4 6"
-              initial={{ pathLength: 0, opacity: 0 }}
-              animate={{ pathLength: 1, opacity: 0.65 }}
-              transition={{ duration: 1.7, delay: 0.2, ease: "easeOut" }}
-            />
-          </svg>
+            <motion.svg
+              aria-hidden="true"
+              viewBox="0 0 180 180"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+              className="w-36 h-36 sm:w-44 sm:h-44 text-rust/80"
+              fill="none"
+            >
+              <circle
+                cx="90"
+                cy="90"
+                r="84"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeDasharray="6 7"
+              />
+            </motion.svg>
+            <div className="absolute w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border-2 border-oatmeal/75 bg-cream shadow-2xl">
+              <Image
+                src="/portfolio/designer-illustration.jpg"
+                alt="Shresth — Designer Illustration"
+                fill
+                loading="eager"
+                className="object-cover object-top scale-[1.04]"
+                sizes="160px"
+              />
+            </div>
+          </motion.div>
 
           {/* Wordmark Reveal */}
           <div className="relative z-10 text-center overflow-hidden">
@@ -84,7 +95,7 @@ export default function IntroSequence() {
               transition={{ duration: 0.6, delay: 0.35 }}
               className="font-mono text-[10px] tracking-[0.38em] text-oatmeal/80 uppercase mb-3"
             >
-              NIFT, New Delhi · KD-7 · 2026
+              NIFT, New Delhi · Knitwear Design · 2026
             </motion.p>
 
             <motion.h1

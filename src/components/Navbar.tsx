@@ -37,21 +37,12 @@ const portfolioDropdown = [
   },
 ];
 
-const processDropdown = [
-  { label: "Inspiration & Trend Study", href: "#inspiration" },
-  { label: "Concept & Moodboards", href: "#concept-development" },
-  { label: "Colour & Yarn Studies", href: "#yarn-exploration" },
-  { label: "Stitch Experimentation", href: "#stitch-experimentation" },
-  { label: "Range Plan & Flats", href: "#technical-development" },
-];
-
-type NavSection = "home" | "about" | "portfolio" | "process" | "lookbook" | "contact";
+type NavSection = "home" | "about" | "portfolio" | "lookbook" | "contact";
 
 const sectionIds: NavSection[] = [
   "home",
   "about",
   "portfolio",
-  "process",
   "lookbook",
   "contact",
 ];
@@ -121,7 +112,6 @@ export default function Navbar() {
     if (key === "home") return pathname === "/";
     if (key === "about") return pathname === "/about";
     if (key === "portfolio") return pathname.startsWith("/portfolio");
-    if (key === "process") return pathname.startsWith("/process");
     if (key === "lookbook") return pathname === "/lookbook";
     if (key === "contact") return pathname === "/contact";
     return false;
@@ -250,61 +240,6 @@ export default function Navbar() {
                           </Link>
                         )
                       )}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* PROCESS Dropdown */}
-            <div
-              className="relative"
-              onMouseEnter={() => setOpenDropdown("process")}
-              onMouseLeave={() => setOpenDropdown(null)}
-            >
-              <Link
-                href={pathname === "/" ? "#process" : "/#process"}
-                onClick={closeProject}
-                className={`${navLinkClass(
-                  isNavActive("process")
-                )} inline-flex items-center gap-1`}
-              >
-                <span className="relative group">
-                  PROCESS
-                  {renderUnderline(isNavActive("process"))}
-                </span>
-                <ChevronDown
-                  className={`h-3 w-3 transition-transform duration-300 ${openDropdown === "process" ? "rotate-180 text-rust" : ""
-                    }`}
-                />
-              </Link>
-
-              <AnimatePresence>
-                {openDropdown === "process" && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 6 }}
-                    transition={{ duration: 0.22, ease: "easeOut" }}
-                    className="absolute left-0 top-full pt-3 w-64"
-                  >
-                    <div className="bg-cream border border-oatmeal/80 shadow-xl p-3 rounded-sm">
-                      <div className="font-hand text-sm text-rust px-3 pb-1.5 border-b border-oatmeal/50 mb-1.5">
-                        From Idea to Garment
-                      </div>
-                      {processDropdown.map((item) => (
-                        <Link
-                          key={item.label}
-                          href={pathname === "/" ? item.href : `/${item.href}`}
-                          onClick={() => {
-                            closeProject();
-                            setOpenDropdown(null);
-                          }}
-                          className="block px-3 py-2 text-[11px] tracking-[0.12em] uppercase text-chocolate hover:text-rust hover:bg-ivory/70 transition-colors rounded-sm"
-                        >
-                          {item.label}
-                        </Link>
-                      ))}
                     </div>
                   </motion.div>
                 )}

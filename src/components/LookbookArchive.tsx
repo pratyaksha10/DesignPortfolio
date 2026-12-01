@@ -148,7 +148,7 @@ export default function LookbookArchive({
   return (
     <section
       id="lookbook"
-      className="py-20 px-6 lg:px-10 bg-ivory/70 border-t border-oatmeal/70 scroll-mt-20"
+      className="py-20 px-6 lg:px-10 atelier-bg-linen border-t border-oatmeal/70 scroll-mt-20"
     >
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">

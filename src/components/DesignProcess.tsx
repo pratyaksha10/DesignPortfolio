@@ -180,7 +180,7 @@ export default function DesignProcess() {
   return (
     <section
       id="process"
-      className="py-20 px-6 lg:px-10 bg-cream relative overflow-hidden scroll-mt-20"
+      className="py-20 px-6 lg:px-10 atelier-bg-warm relative overflow-hidden scroll-mt-20"
     >
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">

@@ -252,24 +252,6 @@ export default function HeroSection() {
           ))}
         </div>
       </div>
-
-      {/* Intro statement strip (Verbatim About Me) */}
-      <div className="relative border-b border-oatmeal/70 bg-ivory/80 py-14 px-6 lg:px-10">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mx-auto max-w-4xl text-center"
-        >
-          <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-rust mb-4">
-            About Me — NIFT, New Delhi
-          </p>
-          <p className="font-serif text-xl sm:text-3xl leading-relaxed text-chocolate font-light">
-            &ldquo;{designerProfile.heroIntroStatement}&rdquo;
-          </p>
-        </motion.div>
-      </div>
     </section>
   );
 }

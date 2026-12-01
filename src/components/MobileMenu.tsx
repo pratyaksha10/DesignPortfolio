@@ -114,17 +114,6 @@ export default function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             </div>
 
             <a
-              href="#process"
-              onClick={() => {
-                closeProject();
-                onClose();
-              }}
-              className="font-serif text-3xl tracking-[0.12em] text-cream hover:text-oatmeal transition-colors"
-            >
-              PROCESS
-            </a>
-
-            <a
               href="#lookbook"
               onClick={() => {
                 closeProject();

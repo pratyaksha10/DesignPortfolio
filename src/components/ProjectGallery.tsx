@@ -72,7 +72,7 @@ export default function ProjectGallery({
   const displayed = compact ? filtered.slice(0, 6) : filtered;
 
   return (
-    <section id="portfolio" className="py-20 px-6 lg:px-10 bg-cream scroll-mt-20">
+    <section id="portfolio" className="py-20 px-6 lg:px-10 atelier-bg-sage scroll-mt-20">
       <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">

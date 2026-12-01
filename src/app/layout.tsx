@@ -56,6 +56,10 @@ export const metadata: Metadata = {
   title: "SHRESTH — THE ART OF KNIT | Knitwear Design Portfolio",
   description:
     "Interactive knitwear design portfolio by Shresth. Exploring the relationship between yarn, structure, texture and form.",
+  icons: {
+    icon: "/yarn-icon.svg",
+    apple: "/yarn-icon.svg",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

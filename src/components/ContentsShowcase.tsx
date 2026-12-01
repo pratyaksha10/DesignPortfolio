@@ -14,7 +14,10 @@ export default function ContentsShowcase() {
   };
 
   return (
-    <section className="py-16 px-6 lg:px-10 bg-cream border-b border-oatmeal/70">
+    <section
+      id="contents"
+      className="py-16 px-6 lg:px-10 atelier-bg-warm border-b border-oatmeal/70 scroll-mt-20"
+    >
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left: Contents Plate */}

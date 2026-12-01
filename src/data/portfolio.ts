@@ -240,11 +240,14 @@ export const portfolioProjects: PortfolioProject[] = [
         annotation: "Hand Flat Knitting Exploration",
       },
       finalOutcome: {
-        title: "Final Hand Flat Knitted Outcome",
+        title: "Final Hand Flat & Computerised Knitted Outcomes",
         description:
-          "Completed hand flat knitting ensemble and tactile textile presentation for SUTRA.",
-        image: "/portfolio/page-35.jpg",
-        annotation: "Final Presentation",
+          "Completed hand flat knitting ensemble alongside the AI-assisted computerised knitting machine presentation featuring Basket Knit Structure and Single Jersey in Warm Ivory, Sky Blue, and Burnt Orange.",
+        images: [
+          "/portfolio/page-35.jpg",
+          "/portfolio/sutra-computerised-knit.jpg",
+        ],
+        annotation: "Final Presentation — Hand Flat & Computerised Knitting",
       },
     },
   },
@@ -394,7 +397,7 @@ export interface LookbookPage {
 
 const sectionPlateCounters: Record<string, number> = {};
 
-export const allLookbookPages: LookbookPage[] = Array.from({ length: 60 }, (_, idx) => {
+const baseLookbookPages: LookbookPage[] = Array.from({ length: 60 }, (_, idx) => {
   const page = idx + 1;
   const padded = String(page).padStart(2, "0");
   let section = "Introduction";
@@ -444,3 +447,16 @@ export const allLookbookPages: LookbookPage[] = Array.from({ length: 60 }, (_, i
     label,
   };
 });
+
+// Insert Sutra Computerised Knitting Machine plate right after page 35 in 03 · Sutra
+const sutraInsertIdx = baseLookbookPages.findIndex((p) => p.page === 35);
+export const allLookbookPages: LookbookPage[] = [
+  ...baseLookbookPages.slice(0, sutraInsertIdx + 1),
+  {
+    page: 61,
+    src: "/portfolio/sutra-computerised-knit.jpg",
+    section: "03 · Sutra",
+    label: "Computerised Knitting Machine — 06",
+  },
+  ...baseLookbookPages.slice(sutraInsertIdx + 1),
+];

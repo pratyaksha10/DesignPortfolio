@@ -61,13 +61,44 @@ body {
   color: var(--chocolate);
 }
 
-/* Subtle organic sketchbook paper & knit rib texture */
+/* Subtle organic sketchbook paper, linen weave & warm atelier color grading */
 .paper-grain {
+  background-color: var(--cream);
   background-image:
-    radial-gradient(rgba(73, 54, 44, 0.035) 1px, transparent 0),
-    radial-gradient(rgba(164, 93, 67, 0.025) 1px, transparent 0);
-  background-size: 28px 28px;
-  background-position: 0 0, 14px 14px;
+    radial-gradient(ellipse 80% 50% at 12% 10%, rgba(158, 79, 55, 0.055), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 88% 35%, rgba(98, 104, 77, 0.05), transparent 60%),
+    radial-gradient(ellipse 75% 55% at 50% 80%, rgba(181, 162, 199, 0.045), transparent 65%),
+    radial-gradient(rgba(73, 54, 44, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(164, 93, 67, 0.03) 1px, transparent 0);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px, 26px 26px;
+  background-position: 0 0, 0 0, 0 0, 0 0, 13px 13px;
+}
+
+.atelier-bg-warm {
+  background-image:
+    radial-gradient(circle at 85% 20%, rgba(158, 79, 55, 0.08), transparent 50%),
+    radial-gradient(circle at 15% 80%, rgba(221, 208, 190, 0.45), transparent 55%),
+    linear-gradient(180deg, rgba(251, 248, 243, 0.92) 0%, rgba(244, 237, 226, 0.95) 100%);
+}
+
+.atelier-bg-linen {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(44, 32, 26, 0.018) 0px,
+      rgba(44, 32, 26, 0.018) 1px,
+      transparent 1px,
+      transparent 8px
+    ),
+    radial-gradient(circle at 18% 25%, rgba(181, 162, 199, 0.08), transparent 52%),
+    linear-gradient(180deg, rgba(244, 237, 226, 0.88) 0%, rgba(231, 221, 208, 0.65) 100%);
+}
+
+.atelier-bg-sage {
+  background-image:
+    radial-gradient(circle at 80% 18%, rgba(98, 104, 77, 0.085), transparent 50%),
+    radial-gradient(circle at 15% 85%, rgba(158, 79, 55, 0.055), transparent 55%),
+    linear-gradient(180deg, rgba(244, 237, 226, 0.78) 0%, rgba(251, 248, 243, 0.92) 100%);
 }
 
 .knit-rib-bg {
@@ -120,6 +151,25 @@ body {
 }
 
 .animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeReverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marqueeReverse 36s linear infinite;
+}
+
+.animate-marquee-reverse:hover {
   animation-play-state: paused;
 }
 
