@@ -370,38 +370,44 @@ export default function AboutDesigner() {
               )}
             </AnimatePresence>
 
-            {/* Cute Unfolding Yarn Spool Animation */}
-            <div className="pt-2 flex items-center gap-3 overflow-hidden" aria-hidden="true">
-              <motion.svg
-                width="30"
-                height="30"
-                viewBox="0 0 32 32"
-                fill="none"
-                animate={{ rotate: 360 }}
-                transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
-                className="shrink-0"
-              >
-                <circle cx="16" cy="16" r="13" fill="#9E4F37" stroke="#2C201A" strokeWidth="1.3" />
-                <path
-                  d="M6 12 C 12 8, 20 8, 26 12 M5 18 C 12 14, 20 14, 27 18 M10 5 C 14 12, 14 20, 10 27"
-                  stroke="#FBF8F3"
-                  strokeWidth="1.2"
-                  strokeLinecap="round"
-                  opacity="0.85"
-                />
-              </motion.svg>
-              <svg viewBox="0 0 420 26" className="w-full h-6" fill="none">
-                <motion.path
-                  d="M 0 13 Q 35 2, 70 13 T 140 13 T 210 13 T 280 13 T 350 13 T 420 13"
-                  stroke="#9E4F37"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  initial={{ pathLength: 0, opacity: 0.35 }}
-                  whileInView={{ pathLength: 1, opacity: 0.9 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 2.2, ease: "easeInOut" }}
-                />
-              </svg>
+            {/* Creative Animated Atelier Stitch Rhythm */}
+            <div className="pt-1">
+              <div className="bg-cream/85 border border-oatmeal/80 px-3.5 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-rust">
+                    Atelier Rhythm
+                  </span>
+                  <span className="font-hand text-base text-chocolate/70">
+                    Knit · Texture · Form
+                  </span>
+                </div>
+
+                {/* Animated interlocking knit-loop gauge bars */}
+                <div className="flex items-end gap-1.5 h-5" aria-hidden="true">
+                  {[0.55, 0.9, 0.65, 1, 0.7, 0.85, 0.5, 0.95, 0.6].map((h, i) => (
+                    <motion.span
+                      key={i}
+                      animate={{
+                        scaleY: [h, 1, h * 0.55, h],
+                        opacity: [0.55, 1, 0.65, 0.55],
+                      }}
+                      transition={{
+                        duration: 2.2,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: i * 0.14,
+                      }}
+                      className={`w-1 h-5 origin-bottom rounded-full ${
+                        i % 3 === 0
+                          ? "bg-rust"
+                          : i % 3 === 1
+                          ? "bg-chocolate/70"
+                          : "bg-olive"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
